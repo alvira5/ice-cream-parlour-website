@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ICE CREAM Form</title>
+  <style>
+    :root{
+      --bg-1: #f3f6ff;
+      --bg-2: #fffefe;
+      --accent: #8b5cf6;
+      --accent-2: #60a5fa;
+      --muted: #6b7280;
+      --card: rgba(255,255,255,0.75);
+      --glass: rgba(255,255,255,0.6);
+      --success: #10b981;
+      --danger: #ef4444;
+      --shadow: 0 8px 24px rgba(16,24,40,0.08);
+    }
+
+    /* Base */
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(to right, #64d8f8 , #7469da , #db44ef );
+      color: #eaebed;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position:relative;
+      top: 0;
+      z-index: 120;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:10px 20px;
+      gap:16px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      backdrop-filter: blur(8px) saturate(120%);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      box-shadow: 0 6px 18px rgba(2,6,23,0.12);
+    }
+    .nav-left { display:flex; align-items:center; gap:12px; }
+    .nav-brand {
+      display:flex;
+      align-items:center;
+      gap:12px;
+      color: #fff;
+      text-decoration:none;
+    }
+    .nav-brand img {
+      width:64px;
+      height:64px;
+      object-fit:cover;
+      border-radius:14px;
+      padding:6px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      box-shadow: 0 6px 18px rgba(99,102,241,0.18), inset 0 -6px 18px rgba(255,255,255,0.12);
+      transform: translateZ(0);
+    }
+    .brand-title {
+      display:flex;
+      flex-direction:column;
+      line-height:1;
+    }
+    .brand-title .title { font-weight:800; font-size:1.05rem; color: #fff; margin:0; letter-spacing:0.2px; }
+    .brand-title .sub { font-size:0.78rem; color: rgba(235,235,245,0.9); margin-top:2px; }
+
+    .nav-links {
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.9);
+      text-decoration:none;
+      padding:8px 12px;
+      border-radius:10px;
+      font-weight:600;
+      font-size:0.95rem;
+      transition: background .12s ease, transform .08s ease;
+    }
+    .nav-links a:hover { background: rgba(255,255,255,0.06); transform: translateY(-2px); }
+
+    .cta {
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      background: linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:white;
+      border:none;
+      padding:8px 14px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:700;
+      letter-spacing:0.3px;
+      box-shadow: 0 8px 20px rgba(99,102,241,0.12);
+      text-decoration:none;
+    }
+    .cta:active{ transform: translateY(0); }
+
+    /* page heading */
+    h1{
+      font-size:1.6rem;
+      text-align:center;
+      margin:18px 12px 6px;
+      color: #e1e3e7;
+      letter-spacing:0.2px;
+    }
+
+    .container{
+      max-width:720px;
+      margin:28px auto;
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(250,250,252,0.9));
+      padding:22px;
+      border-radius:14px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(15,23,42,0.04);
+      backdrop-filter: blur(6px) saturate(120%);
+    }
+
+    label{
+      display:block;
+      margin-bottom:8px;
+      font-weight:600;
+      color:var(--muted);
+      font-size:0.92rem;
+    }
+
+    /* form controls */
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width:80%;
+      appearance:none;
+      background: linear-gradient(180deg,#fff,#fbfbfd);
+      border: 1px solid rgba(15,23,42,0.08);
+      padding:10px 12px;
+      border-radius:10px;
+      font-size:0.95rem;
+      color:#0f172a;
+      transition: box-shadow 0.15s ease, transform 0.05s ease;
+      outline: none;
+      box-shadow: 0 1px 1px rgba(2,6,23,0.02) inset;
+    }
+
+    input::placeholder { color: #9ca3af; }
+
+    select[multiple] {
+      min-height:120px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      box-shadow: 0 0 0 4px rgba(139,92,246,0.12);
+      border-color: var(--accent);
+    }
+
+    /* compact spacing for small screens */
+    .form-row{
+      display:flex;
+      gap:12px;
+      align-items:stretch;
+      margin-bottom:6px;
+    }
+    .form-row > * { flex:1; }
+
+    @media (max-width:860px){
+      .brand-title .title { font-size:0.95rem; }
+      .nav-links { display:none; }
+    }
+    @media (max-width:560px){
+      .container{ margin:18px 12px; padding:16px; }
+      .form-row{ flex-direction:column; }
+      .nav-brand img { width:54px; height:54px; }
+    }
+
+    /* Buttons */
+    .primary, input[type="submit"]{
+      display:inline-block;
+      background: linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:white;
+      border:none;
+      padding:12px 16px;
+      border-radius:10px;
+      cursor:pointer;
+      margin: 10px 0;
+      font-weight:700;
+      letter-spacing:0.3px;
+      transition: transform .06s ease, box-shadow .12s ease;
+      box-shadow: 0 8px 20px rgba(99,102,241,0.12);
+    }
+    input .quantity{
+      width: 10%;
+      text-align: center;
+      margin-left: 100px;
+    }
+    .primary:hover{ transform: translateY(-2px); box-shadow:0 10px 26px rgba(99,102,241,0.16); }
+    .primary:active{ transform: translateY(0); }
+
+    .ghost{
+      background: linear-gradient(180deg,#fff,#fbfbfd);
+      border:1px solid rgba(15,23,42,0.08);
+      color:#111827;
+      margin: 10px 0;
+
+      padding:10px 12px;
+      border-radius:10px;
+      cursor:pointer;
+    }
+    .ghost:hover{ border-color: rgba(15,23,42,0.12); background: rgba(15,23,42,0.02); }
+
+    button:focus, input[type="submit"]:focus {
+      outline: 3px solid rgba(99,102,241,0.14);
+      outline-offset: 2px;
+    }
+
+    /* result / summary */
+    .result{
+      margin-top:18px;
+      background: linear-gradient(180deg,#ffffff,#fbfdff);
+      border-left: 4px solid rgba(99,102,241,0.12);
+      padding:12px;
+      border-radius:8px;
+      color: #374151;
+      white-space: pre-wrap;
+      font-size:0.95rem;
+    }
+
+    .summary, .history{
+      margin-top:14px;
+      padding:12px;
+      border-radius:10px;
+      background: linear-gradient(180deg, rgba(247,247,251,0.8), rgba(255,255,255,0.8));
+      border: 1px solid rgba(15,23,42,0.04);
+      color:#111827;
+    }
+
+    .summary strong{ display:block; margin-bottom:8px; color:#0f172a; font-size:1rem; }
+    #summaryText{ white-space:pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace; font-size:0.92rem; color:#111827; }
+
+    .history-list{
+      list-style:none;
+      padding:0;
+      margin:0;
+      max-height:180px;
+      overflow:auto;
+      border-radius:6px;
+    }
+    .history-list li{
+      padding:10px;
+      border-bottom:1px dashed rgba(15,23,42,0.04);
+      font-size:0.92rem;
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:center;
+      background:transparent;
+      transition: background .12s ease;
+    }
+    .history-list li:hover{ background: rgba(15,23,42,0.02); }
+    .history-list li .meta{ color:var(--muted); font-size:0.8rem; margin-left:10px; }
+
+    /* small utility styles */
+    .muted { color:var(--muted); font-size:0.9rem; }
+    .success { color:var(--success); }
+
+    /* focus-visible accessibility */
+    :focus:not(:focus-visible) { outline: none; box-shadow:none; }
+    :focus-visible { outline-offset:2px; }
+
+    /* scrollbar styling for history */
+    .history-list::-webkit-scrollbar{ height:8px; width:8px; }
+    .history-list::-webkit-scrollbar-thumb{ background: linear-gradient(180deg, rgba(139,92,246,0.5), rgba(96,165,250,0.5)); border-radius:8px; }
+    .history-list::-webkit-scrollbar-track{ background: transparent; }
+
+    /* validation hints */
+    input:invalid { box-shadow: 0 0 0 4px rgba(239,68,68,0.06); border-color: rgba(239,68,68,0.18); }
+    input[aria-required="true"]::after { content: ""; }
+  </style>
+
+</head>
+<body>
+  <nav class="navbar" role="navigation" aria-label="Main Navigation">
+    <div class="nav-left">
+      <a class="nav-brand" href="#top">
+        <img src="/IMAGES/Screenshot 2025-10-21 202057.png" alt="logo" width="120" height="120">
+        <div class="brand-title">
+          <p class="title">ICE CREAM PARLOUR</p>
+          <p class="sub">Fresh. Creamy. Joy.</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="nav-links" role="menubar" aria-hidden="false">
+      <a href="#iceCreamForm" role="menuitem">Order</a>
+      <a href="#summaryBox" role="menuitem">Summary</a>
+      <a href="#historyList" role="menuitem">History</a>
+      <a class="cta" href="#iceCreamForm" role="button">ORDER NOW</a>
+    </div>
+  </nav>
+
+  <main id="top">
+    <h1>🍦ICE CREAM PARLOUR 🍦</h1>
+
+    <div class="container">
+      <form id="iceCreamForm" aria-describedby="orderHelp">
+        <label for="name">Enter your Name:</label>
+        <input type="text" id="name" name="name" required placeholder="Enter your Name" aria-required="true">
+
+        <div class="form-row">
+          <div>
+            <label for="age">Enter your Age:</label>
+            <input type="number" id="age" name="age" required placeholder="Age" min="1" aria-required="true">
+          </div>
+          <div>
+            <label for="quantity">Quantity:</label>
+            <input type="number" id="quantity" name="quantity" value="1" min="1" required>
+          </div>
+        </div>
+
+        <label for="flavour">Choose Your Favourite Ice-Cream:</label>
+        <select id="flavour" name="flavour" required>
+          <option value="" disabled selected>Select flavour</option>
+          <option value="Vanilla">Vanilla</option>
+          <option value="Chocobar">Chocobar</option>
+          <option value="Strawberry">Strawberry</option>
+          <option value="ButterScotch">Butterscotch</option>
+          <option value="Mango">Mango</option>
+          <option value="Pista">Pista</option>
+          <option value="Kulfi">Kulfi</option>
+          <option value="Rajbhog">Rajbhog</option>
+          <option value="MintChocolateChip">Mint Chocolate Chip</option>
+          <option value="CookiesAndCream">Cookies and Cream</option>
+        </select>
+
+        <label for="size">Choose Size of Your Ice-Cream:</label>
+        <select id="size" name="size" required>
+          <option value="" disabled selected>Select Size</option>
+          <option value="small">Small</option>
+          <option value="medium">Medium</option>
+          <option value="large">Large</option>
+        </select>
+
+        <label for="toppings">Choose your favourite Toppings (Ctrl + click to select multiple):</label>
+        <select id="toppings" name="toppings" multiple>
+          <option value="sprinkles">Sprinkles</option>
+          <option value="oreo">Oreo Biscuit</option>
+          <option value="candy">Candy</option>
+          <option value="strawberry_bits">Strawberry Bits</option>
+          <option value="roasted_coconut">Roasted Coconut</option>
+          <option value="marshmallow">Marshmallow</option>
+          <option value="chocolate_chips">Chocolate Chips</option>
+          <option value="nuts">Chopped Nuts</option>
+          <option value="caramel">Caramel Sauce</option>
+        </select>
+
+        <div class="form-row">
+          <input type="submit" value="ORDER NOW" class="primary">
+          <button type="button" id="resetBtn" class="ghost">Reset</button>
+        </div>
+      </form>
+
+      <div id="orderHelp" class="result" role="status" aria-live="polite"></div>
+
+      <div class="summary" id="summaryBox" style="display:none">
+        <strong>Order Summary</strong>
+        <div id="summaryText"></div>
+      </div>
+
+      <div class="history" style="margin-top:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <strong>Order History</strong>
+          <div>
+            <button id="clearHistory" class="ghost">Clear</button>
+          </div>
+        </div>
+        <ul id="historyList" class="history-list"></ul>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Pricing configuration
+    const basePriceByFlavor = {
+      Vanilla: 40,
+      Chocobar: 50,
+      Strawberry: 45,
+      ButterScotch: 60,
+      Mango: 55,
+      Pista: 60,
+      Kulfi: 50,
+      Rajbhog: 160,
+      MintChocolateChip: 52,
+      CookiesAndCream: 53
+    };
+    const sizeMultiplier = { small: 1, medium: 1.5, large: 2 };
+    const toppingPrice = {
+      sprinkles: 5,
+      oreo: 8,
+      candy: 4,
+      strawberry_bits: 6,
+      roasted_coconut: 7,
+      marshmallow: 6,
+      chocolate_chips: 8,
+      nuts: 10,
+      caramel: 7
+    };
+
+    const form = document.getElementById('iceCreamForm');
+    const result = document.getElementById('orderHelp');
+    const summaryBox = document.getElementById('summaryBox');
+    const summaryText = document.getElementById('summaryText');
+    const historyList = document.getElementById('historyList');
+
+    function getSelectedToppings() {
+      const sel = document.getElementById('toppings');
+      return Array.from(sel.selectedOptions).map(o => o.value);
+    }
+
+    function calculatePrice(flavour, size, toppings, quantity) {
+      const base = basePriceByFlavor[flavour] || 45;
+      const mult = sizeMultiplier[size] || 1;
+      let toppingTotal = toppings.reduce((sum, t) => sum + (toppingPrice[t] || 0), 0);
+      let pricePerItem = Math.round((base * mult) + toppingTotal);
+      return pricePerItem * quantity;
+    }
+
+    function buildSummary(order) {
+      return [
+        `Name: ${order.name}`,
+        `Age: ${order.age}`,
+        `Flavour: ${order.flavour}`,
+        `Size: ${order.size}`,
+        `Toppings: ${order.toppings.length ? order.toppings.join(', ') : 'None'}`,
+        `Quantity: ${order.quantity}`,
+        `Total Price: ₹${order.totalPrice}`
+      ].join('\n');
+    }
+
+    function saveOrderToHistory(order) {
+      const key = 'icecream_orders_v1';
+      const list = JSON.parse(localStorage.getItem(key) || '[]');
+      list.unshift(order);
+      if (list.length > 20) list.pop();
+      localStorage.setItem(key, JSON.stringify(list));
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const key = 'icecream_orders_v1';
+      const list = JSON.parse(localStorage.getItem(key) || '[]');
+      historyList.innerHTML = '';
+      if (!list.length) {
+        const li = document.createElement('li');
+        li.textContent = 'No orders yet.';
+        historyList.appendChild(li);
+        return;
+      }
+      list.forEach((o, idx) => {
+        const li = document.createElement('li');
+        li.textContent = `${o.name} — ${o.flavour} (${o.size}) x${o.quantity} — ₹${o.totalPrice}`;
+        historyList.appendChild(li);
+      });
+    }
+
+    document.getElementById('clearHistory').addEventListener('click', () => {
+      localStorage.removeItem('icecream_orders_v1');
+      renderHistory();
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      form.reset();
+      summaryBox.style.display = 'none';
+      result.textContent = '';
+    });
+
+    // live preview / price update
+    ['flavour','size','toppings','quantity','name','age'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('change', updatePreview);
+      el.addEventListener('input', updatePreview);
+    });
+
+    function updatePreview() {
+      const name = document.getElementById('name').value.trim();
+      const age = parseInt(document.getElementById('age').value, 10) || '';
+      const flavour = document.getElementById('flavour').value;
+      const size = document.getElementById('size').value;
+      const toppings = getSelectedToppings();
+      const quantity = parseInt(document.getElementById('quantity').value, 10) || 1;
+
+      if (!flavour || !size) {
+        result.textContent = name ? `Hello ${name}. Choose flavour and size to see price.` : 'Choose flavour and size to see price.';
+        summaryBox.style.display = 'none';
+        return;
+      }
+      const price = calculatePrice(flavour, size, toppings, quantity);
+      result.textContent = `Preview: ${name || 'Guest'} — ${flavour} (${size}) x${quantity} — ₹${price}`;
+    }
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const age = parseInt(document.getElementById('age').value, 10);
+      const flavour = document.getElementById('flavour').value;
+      const size = document.getElementById('size').value;
+      const toppings = getSelectedToppings();
+      const quantity = parseInt(document.getElementById('quantity').value, 10) || 1;
+
+      if (!name) {
+        result.textContent = 'Please enter your name.';
+        return;
+      }
+      if (!age || age < 1) {
+        result.textContent = 'Please enter a valid age.';
+        return;
+      }
+      if (age <= 5) {
+        result.textContent = `Sorry, ${name}. Only individuals older than 5 years can order ice cream.`;
+        return;
+      }
+      if (!flavour || !size) {
+        result.textContent = 'Please select flavour and size.';
+        return;
+      }
+
+      const totalPrice = calculatePrice(flavour, size, toppings, quantity);
+
+      const order = {
+        id: Date.now(),
+        name,
+        age,
+        flavour,
+        size,
+        toppings,
+        quantity,
+        totalPrice,
+        createdAt: new Date().toISOString()
+      };
+
+      // show summary and save
+      summaryText.textContent = buildSummary(order);
+      summaryBox.style.display = 'block';
+      result.textContent = `Thank you, ${name}! Your order has been placed. Total: ₹${totalPrice}`;
+      saveOrderToHistory(order);
+      form.reset();
+      setTimeout(() => { summaryBox.scrollIntoView({behavior:'smooth'}); }, 100);
+    });
+
+    // initial render
+    renderHistory();
+    updatePreview();
+  </script>
+</body>
+</html>
