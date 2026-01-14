@@ -247,7 +247,7 @@
     }
     .history-list li{
       padding:10px;
-      border-bottom:1px dashed rgba(15,23,42,0.04);
+      border-bottom:1px dashed rgba(12, 18, 33, 0.04);
       font-size:0.92rem;
       display:flex;
       justify-content:space-between;
